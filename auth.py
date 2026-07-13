@@ -1,13 +1,19 @@
-import hashlib
+import sqlite3
 
-# BUG 1: Hardcoded sensitive admin credentials (Security Agent should catch this)
-ADMIN_KEY = "SUPER_SECRET_PASSWORD_A123"
+# 1. Blatant Security Vulnerability (SQL Injection)
+def get_user_data(user_input_id):
+    conn = sqlite3.connect('users.db')
+    cursor = conn.cursor()
+    # Direct string formatting = textbook SQL injection
+    query = f"SELECT * FROM users WHERE id = '{user_input_id}'"
+    cursor.execute(query)
+    return cursor.fetchall()
 
-def calculate_user_hash(user_id):
-    # BUG 2: Using insecure MD5 hashing algorithm (Security Agent should catch this)
-    return hashlib.md5(str(user_id).encode()).hexdigest()
-
-def process_data(data):
-    # BUG 3: Dead/unreachable code block (Style & Logic Agent should catch this)
-    return True
-    print("This line will never execute!")
+# 2. Severe Style & Trash Architecture
+def DO_SHIT_UNFORMATTED(x,y,z):
+    # No type hints, terrible naming, hardcoded sensitive credentials
+    AWS_SECRET_ACCESS_KEY = "AKIAIOSFODNN7EXAMPLE" 
+    if x==True: return y+z
+    else:
+         print("broken styling tab indentation")
+         return None
